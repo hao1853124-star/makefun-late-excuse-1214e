@@ -55,6 +55,12 @@ def audit(line: str) -> list[str]:
         problems.append("exactly one doorway; that is the tragedy")
     if not line.endswith("."):
         problems.append("end with a full stop; the shutter has clicked")
+    if "exact doorway" not in line:
+        problems.append("'exact' carries the injustice; keep it")
+    if not 16 <= len(line.split()) <= 24:
+        problems.append("long enough to picture, short enough to blurt at the door")
+    if "  " in line or line != line.strip():
+        problems.append("no double spaces or stray padding in the queue")
     return problems
 
 
@@ -65,6 +71,8 @@ def main() -> int:
         raise SystemExit("entry rejected: " + "; ".join(problems))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "entry.txt").write_text(line, encoding="utf-8")
+    if (OUT / "entry.txt").read_bytes() != ENTRY.read_bytes():
+        raise SystemExit("round-trip check failed: output bytes differ")
     print(f"OK: {len(line)} chars, doorway still blocked -> {OUT / 'entry.txt'}")
     return 0
 
